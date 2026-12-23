@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinee Lim &amp; You Yi — 17 July 2027</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration for Custom Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            blush: '#F7E7E9',
+            'blush-deep': '#EED2D6',
+            sage: '#8FA392',
+            'sage-light': '#E9EFEA',
+            crimson: '#9E2A3B',
+            'crimson-dark': '#7F1F2E',
+            charcoal: '#2F2A28',
+            muted: '#6B625E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Lato"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(47, 42, 40, 0.08)',
+            card: '0 4px 24px -6px rgba(158, 42, 59, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal Custom Styles for Subtle Animations & Botanical Details -->
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2F2A28;
+      font-family: 'Lato', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fade-in-up scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating animation for delicate botanical accents */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-3px); }
+    }
+    .sway-slow {
+      animation: gentleSway 8s ease-in-out infinite;
+    }
+
+    /* Custom radio & checkbox accent */
+    input[type="radio"]:checked + label.attendance-card {
+      border-color: #9E2A3B;
+      background-color: #F7E7E9;
+      color: #9E2A3B;
+    }
+
+    /* Editorial photo hover & arch framing */
+    .photo-frame {
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-frame img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Lightbox transitions */
+    #lightbox-modal {
+      transition: opacity 0.25s ease;
+    }
+    #lightbox-modal.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal antialiased selection:bg-blush selection:text-crimson">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header
+    id="navbar"
+    class="sticky top-0 z-50 w-full bg-ivory/90 backdrop-blur-md border-b border-blush/80 transition-shadow duration-300"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Couple Name -->
+        <a
+          href="#details"
+          class="flex items-center space-x-1.5 group focus:outline-none whitespace-nowrap"
+          aria-label="Shinee Lim and You Yi Home"
+        >
+          <span class="font-serif text-xl sm:text-2xl tracking-wide text-charcoal group-hover:text-crimson transition-colors">Shinee</span>
+          <span class="font-script text-2xl text-crimson -mb-0.5">&amp;</span>
+          <span class="font-serif text-xl sm:text-2xl tracking-wide text-charcoal group-hover:text-crimson transition-colors">You Yi</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Primary Navigation">
+          <a href="#details" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-crimson transition-colors py-2">Details</a>
+          <a href="#gallery" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-crimson transition-colors py-2">Moments</a>
+          <a href="#schedule" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-crimson transition-colors py-2">Schedule</a>
+          <a href="#venue" class="text-xs uppercase tracking-[0.2em] text-muted hover:text-crimson transition-colors py-2">Venue</a>
+          <a
+            href="#rsvp"
+            class="text-xs uppercase tracking-[0.2em] bg-crimson text-ivory px-5 py-2.5 rounded-full hover:bg-crimson-dark transition-colors shadow-sm"
+          >
+            RSVP
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-charcoal hover:text-crimson hover:bg-blush/50 focus:outline-none transition-colors"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-blush px-4 pt-2 pb-5 space-y-1 shadow-soft">
+      <a href="#details" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm uppercase tracking-[0.18em] text-charcoal hover:bg-blush/60 hover:text-crimson transition-colors">Details</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm uppercase tracking-[0.18em] text-charcoal hover:bg-blush/60 hover:text-crimson transition-colors">Moments</a>
+      <a href="#schedule" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm uppercase tracking-[0.18em] text-charcoal hover:bg-blush/60 hover:text-crimson transition-colors">Schedule</a>
+      <a href="#venue" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm uppercase tracking-[0.18em] text-charcoal hover:bg-blush/60 hover:text-crimson transition-colors">Venue</a>
+      <a href="#rsvp" class="mobile-nav-link block mt-2 px-4 py-3 rounded-xl text-center text-sm uppercase tracking-[0.18em] bg-crimson text-ivory hover:bg-crimson-dark transition-colors">RSVP Now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- HERO & COUNTDOWN SECTION (#details)                                   -->
+    <!-- ===================================================================== -->
+    <section id="details" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 overflow-hidden">
+      <!-- Delicate Botanical SVG Accents -->
+      <svg
+        class="pointer-events-none absolute -top-6 -left-10 w-44 sm:w-64 text-sage/25 sway-slow"
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M20 180 C55 130, 85 95, 165 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M58 135 C35 125, 25 102, 42 88 C60 98, 65 118, 58 135 Z" fill="currentColor" opacity="0.55" />
+        <path d="M92 98 C108 118, 132 118, 144 98 C124 88, 104 88, 92 98 Z" fill="currentColor" opacity="0.45" />
+        <path d="M118 72 C102 52, 106 30, 126 24 C138 42, 134 62, 118 72 Z" fill="currentColor" opacity="0.55" />
+        <circle cx="155" cy="40" r="4" fill="#9E2A3B" opacity="0.45" />
+        <circle cx="80" cy="112" r="3" fill="#9E2A3B" opacity="0.35" />
+      </svg>
+
+      <svg
+        class="pointer-events-none absolute -bottom-8 -right-10 w-44 sm:w-64 text-sage/25 sway-slow"
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M180 20 C145 70, 115 105, 35 170" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M142 65 C165 75, 175 98, 158 112 C140 102, 135 82, 142 65 Z" fill="currentColor" opacity="0.55" />
+        <path d="M108 102 C92 82, 68 82, 56 102 C76 112, 96 112, 108 102 Z" fill="currentColor" opacity="0.45" />
+        <path d="M82 128 C98 148, 94 170, 74 176 C62 158, 66 138, 82 128 Z" fill="currentColor" opacity="0.55" />
+        <circle cx="45" cy="160" r="4" fill="#9E2A3B" opacity="0.45" />
+        <circle cx="120" cy="88" r="3" fill="#9E2A3B" opacity="0.35" />
+      </svg>
+
+      <div class="relative max-w-3xl mx-auto text-center">
+        <!-- Invitation Eyebrow -->
+        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-sage font-medium mb-4">
+          Together With Their Families
+        </p>
+
+        <!-- Couple Names -->
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-charcoal font-normal tracking-tight leading-tight">
+          <span>Shinee Lim</span>
+          <span class="block sm:inline font-script text-crimson text-5xl sm:text-6xl md:text-7xl mx-2 my-1 sm:my-0">&amp;</span>
+          <span>You Yi</span>
+        </h1>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-muted mt-4">
+          joyfully invite you to celebrate their wedding lunch
+        </p>
+
+        <!-- Decorative Divider -->
+        <div class="flex items-center justify-center my-8">
+          <span class="h-px w-12 sm:w-16 bg-blush-deep"></span>
+          <span class="w-2 h-2 rounded-full bg-crimson/70 mx-3"></span>
+          <span class="h-px w-12 sm:w-16 bg-blush-deep"></span>
+        </div>
+
+        <!-- Featured Hero Portrait (016.jpg) -->
+        <div class="max-w-xl mx-auto mb-10">
+          <button
+            type="button"
+            class="gallery-trigger group block w-full p-2.5 sm:p-3 bg-white/90 border border-blush-deep/80 rounded-[2rem] shadow-soft focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+            data-lightbox-index="0"
+            aria-label="View portrait of Shinee Lim and You Yi"
+          >
+            <div class="photo-frame rounded-[1.5rem] aspect-[3/2] bg-blush/30">
+              <img
+                src="016.jpg"
+                data-photo="016.jpg"
+                alt="Featured pre-wedding portrait of Shinee Lim and You Yi"
+                class="w-full h-full object-cover object-center"
+                onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '016.jpg — Studio Portrait')"
+              />
+            </div>
+          </button>
+        </div>
+
+        <!-- Key Event Details Pill Card -->
+        <div class="bg-white/85 backdrop-blur-sm border border-blush-deep/70 rounded-3xl p-6 sm:p-8 shadow-soft max-w-2xl mx-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 items-center divide-y sm:divide-y-0 sm:divide-x divide-blush">
+            <!-- Date -->
+            <div class="pt-1 sm:pt-0">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-medium">Date</p>
+              <p class="font-serif text-2xl text-charcoal mt-1">17 July 2027</p>
+              <p class="text-xs text-muted mt-0.5">Saturday</p>
+            </div>
+            <!-- Time -->
+            <div class="pt-5 sm:pt-0 sm:px-4">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-medium">Time</p>
+              <p class="font-serif text-2xl text-charcoal mt-1">11:30 AM</p>
+              <p class="text-xs text-muted mt-0.5">Cocktails from 11:00 AM</p>
+            </div>
+            <!-- Venue -->
+            <div class="pt-5 sm:pt-0 sm:pl-4">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-medium">Venue</p>
+              <p class="font-serif text-2xl text-charcoal mt-1">Hotel Jen Tanglin</p>
+              <p class="text-xs text-muted mt-0.5">Singapore</p>
+            </div>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div class="mt-8 pt-6 border-t border-blush/80">
+            <p id="countdown-label" class="text-[11px] uppercase tracking-[0.24em] text-muted mb-4">
+              Counting Down To Forever
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+              <div class="bg-ivory border border-blush rounded-2xl py-3 px-2">
+                <span id="cd-days" class="block font-serif text-2xl sm:text-3xl text-crimson font-semibold">--</span>
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Days</span>
+              </div>
+              <div class="bg-ivory border border-blush rounded-2xl py-3 px-2">
+                <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl text-crimson font-semibold">--</span>
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Hours</span>
+              </div>
+              <div class="bg-ivory border border-blush rounded-2xl py-3 px-2">
+                <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl text-crimson font-semibold">--</span>
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Mins</span>
+              </div>
+              <div class="bg-ivory border border-blush rounded-2xl py-3 px-2">
+                <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl text-crimson font-semibold">--</span>
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="#rsvp"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-crimson text-ivory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-crimson-dark transition-all shadow-sm hover:shadow-md"
+            >
+              Kindly RSVP
+            </a>
+            <button
+              id="add-to-calendar-btn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-ivory border border-blush-deep text-charcoal text-xs uppercase tracking-[0.2em] hover:bg-blush/50 hover:border-crimson/40 transition-all"
+            >
+              <svg class="w-4 h-4 text-crimson" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Add to Calendar</span>
+            </button>
+          </div>
+          <p id="calendar-feedback" class="text-xs text-sage mt-3 opacity-0 transition-opacity duration-300" aria-live="polite">
+            Calendar invite (.ics) downloaded — see you there!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CURATED PHOTO GALLERY SECTION (#gallery)                              -->
+    <!-- ===================================================================== -->
+    <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 bg-ivory border-t border-blush/70">
+      <div class="max-w-5xl mx-auto reveal">
+        <!-- Section Heading -->
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.26em] text-sage font-medium mb-2">Captured Memories</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">Our Moments</h2>
+          <p class="font-serif italic text-lg sm:text-xl text-muted mt-2">
+            A glimpse into our story, our pups, and our favourite nights together
+          </p>
+          <div class="flex items-center justify-center mt-4">
+            <span class="h-px w-10 bg-blush-deep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson/60 mx-3"></span>
+            <span class="h-px w-10 bg-blush-deep"></span>
+          </div>
+        </div>
+
+        <!-- Local Preview Helper (Auto-hidden when photos load normally from your folder/host) -->
+        <div
+          id="local-photo-helper"
+          class="hidden mb-10 max-w-2xl mx-auto bg-blush/50 border border-blush-deep rounded-2xl p-4 sm:p-5 text-center"
+        >
+          <p class="text-xs sm:text-sm text-charcoal">
+            <strong>Previewing in the browser?</strong> Select your 9 photo files (<code class="text-crimson">016.jpg</code> – <code class="text-crimson">210.jpg</code>) to view them live here. Once hosted in the same folder as <code class="text-crimson">index.html</code>, they load automatically.
+          </p>
+          <label
+            for="local-photo-input"
+            class="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson text-ivory text-xs uppercase tracking-[0.18em] font-semibold hover:bg-crimson-dark cursor-pointer transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Load My Photos for Preview</span>
+          </label>
+          <input id="local-photo-input" type="file" accept="image/*" multiple class="hidden" />
+        </div>
+
+        <!-- Chapter 1: Studio & Furry Family (054.jpg & 018.jpg) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <!-- Photo: 054.jpg -->
+          <figure class="bg-white/90 border border-blush-deep/70 rounded-3xl p-3 shadow-card">
+            <button
+              type="button"
+              class="gallery-trigger photo-frame block w-full rounded-2xl aspect-[3/2] bg-blush/20 focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="1"
+              aria-label="Enlarge sunlit window portrait"
+            >
+              <img
+                src="054.jpg"
+                data-photo="054.jpg"
+                alt="Shinee Lim and You Yi smiling at each other in front of sunlit sheer white curtains"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+                onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '054.jpg — Sunlit Portrait')"
+              />
+            </button>
+            <figcaption class="pt-3 pb-1 px-2 text-center font-serif italic text-base text-muted">
+              Quietly, effortlessly, forever.
+            </figcaption>
+          </figure>
+
+          <!-- Photo: 018.jpg -->
+          <figure class="bg-white/90 border border-blush-deep/70 rounded-3xl p-3 shadow-card">
+            <button
+              type="button"
+              class="gallery-trigger photo-frame block w-full rounded-2xl aspect-[3/2] bg-blush/20 focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="2"
+              aria-label="Enlarge portrait with our two poodles"
+            >
+              <img
+                src="018.jpg"
+                data-photo="018.jpg"
+                alt="Shinee Lim and You Yi sitting back-to-back laughing with their two poodles in tuxedos"
+                loading="lazy"
+                class="w-full h-full object-cover object-center"
+                onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '018.jpg — With Our Pups')"
+              />
+            </button>
+            <figcaption class="pt-3 pb-1 px-2 text-center font-serif italic text-base text-muted">
+              Celebrating with our two favourite fur-babies.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Chapter 2: Playful Dinner Date Story (118.jpg, 134.jpg, 137.jpg, 138.jpg) -->
+        <div class="mb-10">
+          <div class="text-center mb-5">
+            <p class="font-script text-3xl text-crimson">Dinner Dates &amp; Everyday Laughter</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Photo: 118.jpg -->
+            <button
+              type="button"
+              class="gallery-trigger bg-white/90 border border-blush-deep/70 rounded-2xl p-2 shadow-card focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="3"
+              aria-label="Enlarge couple taking a dinner selfie"
+            >
+              <div class="photo-frame rounded-xl aspect-[4/3] bg-blush/20">
+                <img
+                  src="118.jpg"
+                  data-photo="118.jpg"
+                  alt="Shinee Lim and You Yi taking a joyful selfie at their favourite café table"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '118.jpg — Café Selfie')"
+                />
+              </div>
+            </button>
+
+            <!-- Photo: 134.jpg -->
+            <button
+              type="button"
+              class="gallery-trigger bg-white/90 border border-blush-deep/70 rounded-2xl p-2 shadow-card focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="4"
+              aria-label="Enlarge playful dinner moment"
+            >
+              <div class="photo-frame rounded-xl aspect-[4/3] bg-blush/20">
+                <img
+                  src="134.jpg"
+                  data-photo="134.jpg"
+                  alt="You Yi playfully eating a chicken wing while Shinee Lim looks on smiling"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '134.jpg — Playful Bite')"
+                />
+              </div>
+            </button>
+
+            <!-- Photo: 137.jpg -->
+            <button
+              type="button"
+              class="gallery-trigger bg-white/90 border border-blush-deep/70 rounded-2xl p-2 shadow-card focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="5"
+              aria-label="Enlarge couple feeding each other dessert"
+            >
+              <div class="photo-frame rounded-xl aspect-[4/3] bg-blush/20">
+                <img
+                  src="137.jpg"
+                  data-photo="137.jpg"
+                  alt="You Yi feeding Shinee Lim a spoonful across the pink café table"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '137.jpg — Sweet Bites')"
+                />
+              </div>
+            </button>
+
+            <!-- Photo: 138.jpg -->
+            <button
+              type="button"
+              class="gallery-trigger bg-white/90 border border-blush-deep/70 rounded-2xl p-2 shadow-card focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+              data-lightbox-index="6"
+              aria-label="Enlarge couple gazing across the café table"
+            >
+              <div class="photo-frame rounded-xl aspect-[4/3] bg-blush/20">
+                <img
+                  src="138.jpg"
+                  data-photo="138.jpg"
+                  alt="Shinee Lim and You Yi resting their chins on their hands and smiling across the table"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '138.jpg — Across the Table')"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter 3: Singapore Night Skyline (198.jpg & 210.jpg) -->
+        <div>
+          <div class="text-center mb-5">
+            <p class="font-script text-3xl text-crimson">Under the Singapore Lights</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Photo: 198.jpg -->
+            <figure class="bg-white/90 border border-blush-deep/70 rounded-3xl p-3 shadow-card">
+              <button
+                type="button"
+                class="gallery-trigger photo-frame block w-full rounded-2xl aspect-[3/2] bg-blush/20 focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+                data-lightbox-index="7"
+                aria-label="Enlarge riverside evening photo"
+              >
+                <img
+                  src="198.jpg"
+                  data-photo="198.jpg"
+                  alt="You Yi in a white suit and Shinee Lim in a crimson gown laughing by the Singapore River at night"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '198.jpg — Riverside Cheers')"
+                />
+              </button>
+              <figcaption class="pt-3 pb-1 px-2 text-center font-serif italic text-base text-muted">
+                Cheers to the nights that turned into forever.
+              </figcaption>
+            </figure>
+
+            <!-- Photo: 210.jpg -->
+            <figure class="bg-white/90 border border-blush-deep/70 rounded-3xl p-3 shadow-card">
+              <button
+                type="button"
+                class="gallery-trigger photo-frame block w-full rounded-2xl aspect-[3/2] bg-blush/20 focus:outline-none focus:ring-2 focus:ring-crimson/40 cursor-pointer"
+                data-lightbox-index="8"
+                aria-label="Enlarge Marina Bay Sands evening portrait"
+              >
+                <img
+                  src="210.jpg"
+                  data-photo="210.jpg"
+                  alt="Shinee Lim and You Yi posing at night in front of Marina Bay Sands"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                  onerror="window.__handlePhotoFallback && window.__handlePhotoFallback(this, '210.jpg — Marina Bay Night')"
+                />
+              </button>
+              <figcaption class="pt-3 pb-1 px-2 text-center font-serif italic text-base text-muted">
+                A starry evening by Marina Bay.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WEDDING LUNCH SCHEDULE & DRESS CODE SECTION (#schedule)               -->
+    <!-- ===================================================================== -->
+    <section id="schedule" class="py-16 sm:py-24 px-4 sm:px-6 bg-blush/25 border-y border-blush/70">
+      <div class="max-w-3xl mx-auto reveal">
+        <!-- Section Heading -->
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.26em] text-sage font-medium mb-2">The Afternoon</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">Order of Events</h2>
+          <div class="flex items-center justify-center mt-4">
+            <span class="h-px w-10 bg-blush-deep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson/60 mx-3"></span>
+            <span class="h-px w-10 bg-blush-deep"></span>
+          </div>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative max-w-xl mx-auto">
+          <div class="absolute left-5 sm:left-6 top-2 bottom-2 w-px bg-blush-deep" aria-hidden="true"></div>
+
+          <div class="space-y-8">
+            <!-- Event 1 -->
+            <div class="relative pl-14 sm:pl-16">
+              <span class="absolute left-[13.5px] sm:left-[17.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-ivory border-2 border-crimson"></span>
+              <div class="bg-white/90 border border-blush/80 rounded-2xl p-5 shadow-card">
+                <p class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">11:00 AM</p>
+                <h3 class="font-serif text-2xl text-charcoal mt-1">Cocktail Reception &amp; Photo Moments</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Arrive at the foyer, enjoy light refreshments, sign our guestbook, and capture keepsake photos with friends and family.
+                </p>
+              </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="relative pl-14 sm:pl-16">
+              <span class="absolute left-[13.5px] sm:left-[17.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-ivory border-2 border-crimson"></span>
+              <div class="bg-white/90 border border-blush/80 rounded-2xl p-5 shadow-card">
+                <p class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">11:30 AM</p>
+                <h3 class="font-serif text-2xl text-charcoal mt-1">Guests Seated</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Please take your seats in the ballroom as we get ready to begin our celebration.
+                </p>
+              </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="relative pl-14 sm:pl-16">
+              <span class="absolute left-[13.5px] sm:left-[17.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-ivory border-2 border-crimson"></span>
+              <div class="bg-white/90 border border-blush/80 rounded-2xl p-5 shadow-card">
+                <p class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">12:10 PM</p>
+                <h3 class="font-serif text-2xl text-charcoal mt-1">Walk-In &amp; Wedding Lunch</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Welcome the newlyweds into the ballroom and savour a specially curated celebratory banquet lunch.
+                </p>
+              </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="relative pl-14 sm:pl-16">
+              <span class="absolute left-[13.5px] sm:left-[17.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-ivory border-2 border-crimson"></span>
+              <div class="bg-white/90 border border-blush/80 rounded-2xl p-5 shadow-card">
+                <p class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">1:30 PM</p>
+                <h3 class="font-serif text-2xl text-charcoal mt-1">Speeches &amp; Toasts</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Heartfelt words, warm laughter, and raising a glass together with family and friends.
+                </p>
+              </div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="relative pl-14 sm:pl-16">
+              <span class="absolute left-[13.5px] sm:left-[17.5px] top-1.5 w-3.5 h-3.5 rounded-full bg-ivory border-2 border-sage"></span>
+              <div class="bg-white/90 border border-blush/80 rounded-2xl p-5 shadow-card">
+                <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">3:30 PM</p>
+                <h3 class="font-serif text-2xl text-charcoal mt-1">Event Ends &amp; Sweet Farewells</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Hugs, warm wishes, and sending our loved ones home with full hearts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dress Code Card -->
+        <div class="mt-12 max-w-xl mx-auto bg-white/90 border border-blush-deep/70 rounded-3xl px-3 py-6 sm:p-8 text-center shadow-card">
+          <p class="text-xs uppercase tracking-[0.24em] text-sage font-medium">Attire</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Semi-Formal &amp; Warm Earth Tones</h3>
+          <p class="text-sm text-muted mt-2 max-w-md mx-auto leading-relaxed">
+            Shades of champagne, warm sand, olive green, muted terracotta, and dusty rose are warmly welcomed.
+          </p>
+          <!-- Suggested Palette Swatches (Warm Earth & Terracotta — Equal-Column Grid) -->
+          <div class="grid grid-cols-5 gap-0.5 sm:gap-3 mt-6 max-w-lg mx-auto items-start" aria-label="Suggested Warm Earth and Terracotta colour palette">
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#E8DCC8] border border-charcoal/15 shadow-sm shrink-0" title="Champagne"></span>
+              <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-[0.12em] text-muted leading-tight text-center">Champagne</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#D5C3AA] border border-charcoal/15 shadow-sm shrink-0" title="Warm Sand"></span>
+              <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-[0.12em] text-muted leading-tight text-center">Sand</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#7A8450] border border-charcoal/15 shadow-sm shrink-0" title="Olive Green"></span>
+              <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-[0.12em] text-muted leading-tight text-center">Olive</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C27D63] border border-charcoal/15 shadow-sm shrink-0" title="Muted Terracotta"></span>
+              <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-[0.12em] text-muted leading-tight text-center">Terracotta</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C99A9E] border border-charcoal/15 shadow-sm shrink-0" title="Dusty Rose"></span>
+              <span class="text-[8px] sm:text-[10px] uppercase tracking-normal sm:tracking-[0.12em] text-muted leading-tight text-center">Dusty Rose</span>
+            </div>
+          </div>
+          <p class="text-xs italic text-muted/85 mt-5 pt-4 border-t border-blush/70">
+            Kindly reserve black, white, and dark brown for the couple and bridal party.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VENUE & DIRECTIONS SECTION (#venue)                                   -->
+    <!-- ===================================================================== -->
+    <section id="venue" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto reveal">
+        <!-- Section Heading -->
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.26em] text-sage font-medium mb-2">Location &amp; Travel</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">The Venue</h2>
+          <div class="flex items-center justify-center mt-4">
+            <span class="h-px w-10 bg-blush-deep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson/60 mx-3"></span>
+            <span class="h-px w-10 bg-blush-deep"></span>
+          </div>
+        </div>
+
+        <!-- Venue Main Card -->
+        <div class="bg-white/90 border border-blush-deep/70 rounded-3xl p-6 sm:p-10 shadow-soft">
+          <div class="text-center max-w-xl mx-auto">
+            <h3 class="font-serif text-3xl sm:text-4xl text-charcoal">Hotel Jen Tanglin</h3>
+            <p class="text-xs uppercase tracking-[0.2em] text-sage mt-1">
+              JEN Singapore Tanglin by Shangri-La
+            </p>
+            <p class="text-sm sm:text-base text-muted mt-3">
+              1A Cuscaden Road, Singapore 249716
+            </p>
+
+            <div class="mt-6">
+              <a
+                href="https://maps.google.com/?q=JEN+Singapore+Tanglin+by+Shangri-La+1A+Cuscaden+Road+Singapore+249716"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-ivory border border-blush-deep text-charcoal text-xs uppercase tracking-[0.2em] hover:bg-blush/50 hover:border-crimson/40 transition-all"
+              >
+                <svg class="w-4 h-4 text-crimson" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>View on Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Directions Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 pt-8 border-t border-blush/80">
+            <!-- By MRT -->
+            <div class="bg-ivory/80 border border-blush rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage-light text-sage">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 8l-2 2m8-2l2 2M6 19h12a2 2 0 002-2V7a4 4 0 00-4-4H8a4 4 0 00-4 4v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <h4 class="font-serif text-xl text-charcoal">By MRT</h4>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Alight at <strong class="font-semibold text-charcoal">Orchard Boulevard MRT (TE13)</strong> on the Thomson-East Coast Line. Take Exit 1 towards Tanglin Mall — the hotel is a pleasant 3-minute walk away.
+              </p>
+            </div>
+
+            <!-- By Car / Drop-Off -->
+            <div class="bg-ivory/80 border border-blush rounded-2xl p-5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blush text-crimson">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13m-14 0v5a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-5m-14 0h14" />
+                  </svg>
+                </span>
+                <h4 class="font-serif text-xl text-charcoal">By Car &amp; Drop-Off</h4>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Driveway drop-off is located at the main hotel lobby along <strong class="font-semibold text-charcoal">Cuscaden Road</strong>. Complimentary parking coupons will be available at the reception desk on a first-come, first-served basis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RSVP CALL-TO-ACTION SECTION                                           -->
+    <!-- ===================================================================== -->
+    <section id="rsvp" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto reveal">
+        <!-- Section Heading -->
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.26em] text-sage font-medium mb-2">Kindly Respond</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">R.S.V.P.</h2>
+          <div class="flex items-center justify-center mt-4">
+            <span class="h-px w-10 bg-blush-deep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson/60 mx-3"></span>
+            <span class="h-px w-10 bg-blush-deep"></span>
+          </div>
+        </div>
+
+        <!-- RSVP Call-to-Action Card -->
+        <div class="relative bg-white/90 border border-blush-deep/70 rounded-3xl p-8 sm:p-12 shadow-soft text-center overflow-hidden">
+          <!-- Subtle Botanical Accent -->
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blush/80 border border-blush-deep text-crimson mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+
+          <!-- Highlighted Deadline -->
+          <p class="font-serif text-2xl sm:text-3xl text-charcoal">
+            Kindly RSVP by <span class="text-crimson font-semibold italic">1st May 2027</span>
+          </p>
+
+          <!-- Warm Guest Note -->
+          <p class="text-sm sm:text-base text-muted mt-4 max-w-md mx-auto leading-relaxed">
+            We would be honoured to celebrate this joyful afternoon with you. Please share your attendance, dietary preferences, and well wishes through our online RSVP form.
+          </p>
+
+          <!-- Prominent Google Form CTA Button -->
+          <div class="mt-8">
+            <a
+              href="https://forms.gle/drXtAvk6oibiD7zT7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-crimson text-ivory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-crimson-dark transition-all shadow-sm hover:shadow-md"
+            >
+              <span>RSVP Now</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMALIST FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="py-14 px-4 text-center border-t border-blush/80 bg-ivory">
+    <div class="max-w-xl mx-auto space-y-3">
+      <div class="flex items-center justify-center space-x-1.5">
+        <span class="font-serif text-3xl tracking-wider text-charcoal">S</span>
+        <span class="font-script text-3xl text-crimson -mb-1">&amp;</span>
+        <span class="font-serif text-3xl tracking-wider text-charcoal">Y</span>
+      </div>
+      <p class="text-xs uppercase tracking-[0.26em] text-sage font-medium">
+        17 July 2027 &nbsp;&bull;&nbsp; Singapore
+      </p>
+      <p class="font-serif italic text-lg text-muted pt-1">
+        With love and gratitude, we cannot wait to celebrate with you.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PHOTO LIGHTBOX MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="lightbox-modal"
+    class="hidden fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo gallery lightbox"
+  >
+    <!-- Close Button -->
+    <button
+      id="lightbox-close"
+      type="button"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 p-3 rounded-full bg-white/10 text-ivory hover:bg-white/20 transition-colors focus:outline-none"
+      aria-label="Close photo view"
+    >
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Previous Button -->
+    <button
+      id="lightbox-prev"
+      type="button"
+      class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-ivory hover:bg-white/20 transition-colors focus:outline-none"
+      aria-label="Previous photo"
+    >
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Lightbox Image & Caption -->
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[78vh] max-w-full w-auto rounded-2xl shadow-2xl object-contain"
+      />
+      <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-ivory/90 mt-4 text-center px-4"></p>
+      <p id="lightbox-counter" class="text-[11px] uppercase tracking-[0.22em] text-ivory/60 mt-1"></p>
+    </div>
+
+    <!-- Next Button -->
+    <button
+      id="lightbox-next"
+      type="button"
+      class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-ivory hover:bg-white/20 transition-colors focus:outline-none"
+      aria-label="Next photo"
+    >
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 0. PHOTO FALLBACK & LOCAL PREVIEW LOADER
+       * ------------------------------------------------------------------- */
+      const localPhotoHelper = document.getElementById('local-photo-helper');
+      const localPhotoInput = document.getElementById('local-photo-input');
+
+      window.__handlePhotoFallback = function (imgEl, label) {
+        if (imgEl.dataset.fallbackApplied === 'true') return;
+        imgEl.dataset.fallbackApplied = 'true';
+        imgEl.src =
+          'https://placehold.co/900x600/F7E7E9/9E2A3B?text=' +
+          encodeURIComponent(label);
+        if (localPhotoHelper) {
+          localPhotoHelper.classList.remove('hidden');
+        }
+      };
+
+      if (localPhotoInput) {
+        localPhotoInput.addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          let matchedCount = 0;
+
+          files.forEach((file) => {
+            const lowerName = file.name.toLowerCase();
+            const matchingImgs = document.querySelectorAll('img[data-photo]');
+            matchingImgs.forEach((img) => {
+              if ((img.dataset.photo || '').toLowerCase() === lowerName) {
+                const objectUrl = URL.createObjectURL(file);
+                img.dataset.fallbackApplied = 'false';
+                img.src = objectUrl;
+                matchedCount += 1;
+              }
+            });
+          });
+
+          if (matchedCount >= 9 && localPhotoHelper) {
+            localPhotoHelper.classList.add('hidden');
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 1. MOBILE NAVIGATION TOGGLE
+       * ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const shouldClose = forceClose || isOpen;
+
+        if (shouldClose) {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      /* -------------------------------------------------------------------
+       * 2. LIVE COUNTDOWN TIMER (Target: 17 July 2027, 11:00:00 GMT+0800)
+       * ------------------------------------------------------------------- */
+      const weddingDate = new Date('2027-07-17T11:00:00+08:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const elCountdownLabel = document.getElementById('countdown-label');
+
+      function updateCountdown() {
+        if (!elDays || !elHours || !elMinutes || !elSeconds) {
+          return;
+        }
+
+        const now = Date.now();
+        const diff = weddingDate - now;
+
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          if (elCountdownLabel) {
+            elCountdownLabel.textContent = 'Today is the day — Let us celebrate!';
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      if (elDays && elHours && elMinutes && elSeconds) {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. ADD TO CALENDAR (.ICS GENERATOR)
+       *    Event: 17 July 2027, 11:00 AM - 3:30 PM SGT (UTC+8)
+       *    UTC equivalent: 20270717T030000Z to 20270717T073000Z
+       * ------------------------------------------------------------------- */
+      const calendarBtn = document.getElementById('add-to-calendar-btn');
+      const calendarFeedback = document.getElementById('calendar-feedback');
+
+      if (calendarBtn) {
+        calendarBtn.addEventListener('click', () => {
+          try {
+            const icsContent = [
+              'BEGIN:VCALENDAR',
+              'VERSION:2.0',
+              'PRODID:-//Shinee Lim & You Yi//Wedding Invitation//EN',
+              'CALSCALE:GREGORIAN',
+              'METHOD:PUBLISH',
+              'BEGIN:VEVENT',
+              'UID:shinee-youyi-wedding-20270717@weddinginvite',
+              'DTSTAMP:20261129T120000Z',
+              'DTSTART:20270717T030000Z',
+              'DTEND:20270717T073000Z',
+              'SUMMARY:Wedding Lunch of Shinee Lim & You Yi',
+              'DESCRIPTION:Join us to celebrate the wedding lunch of Shinee Lim & You Yi. Cocktail reception begins at 11:00 AM\\, seated by 11:30 AM\\, walk-in & lunch at 12:10 PM\\, speeches & toasts at 1:30 PM.',
+              'LOCATION:Hotel Jen Tanglin (JEN Singapore Tanglin by Shangri-La)\\, 1A Cuscaden Road\\, Singapore 249716',
+              'END:VEVENT',
+              'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Shinee-and-YouYi-Wedding.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            // Show subtle confirmation message
+            if (calendarFeedback) {
+              calendarFeedback.classList.remove('opacity-0');
+              setTimeout(() => {
+                calendarFeedback.classList.add('opacity-0');
+              }, 3500);
+            }
+          } catch (err) {
+            console.error('Could not generate calendar file:', err);
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. SUBTLE SCROLL-REVEAL ANIMATION
+       * ------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. INTERACTIVE GALLERY LIGHTBOX (CLICK, KEYBOARD & TOUCH SWIPE)
+       * ------------------------------------------------------------------- */
+      const galleryPhotos = [
+        { file: '016.jpg', caption: 'Shinee Lim & You Yi — Forever begins here.' },
+        { file: '054.jpg', caption: 'Quietly, effortlessly, forever.' },
+        { file: '018.jpg', caption: 'Celebrating with our two favourite fur-babies.' },
+        { file: '118.jpg', caption: 'Dinner dates & everyday laughter.' },
+        { file: '134.jpg', caption: 'Never too dressed up for our favourite bites.' },
+        { file: '137.jpg', caption: 'Sharing every sweet moment together.' },
+        { file: '138.jpg', caption: 'Still my favourite view across the table.' },
+        { file: '198.jpg', caption: 'Cheers to the nights that turned into forever.' },
+        { file: '210.jpg', caption: 'A starry evening by Marina Bay.' }
+      ];
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const galleryTriggers = document.querySelectorAll('.gallery-trigger');
+
+      let currentLightboxIndex = 0;
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      function renderLightbox(index) {
+        currentLightboxIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+        const item = galleryPhotos[currentLightboxIndex];
+        const pageImg = document.querySelector(`img[data-photo="${item.file}"]`);
+
+        if (lightboxImg) {
+          lightboxImg.src = pageImg ? pageImg.src : item.file;
+          lightboxImg.alt = pageImg ? pageImg.alt : item.caption;
+        }
+        if (lightboxCaption) {
+          lightboxCaption.textContent = item.caption;
+        }
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${galleryPhotos.length}`;
+        }
+      }
+
+      function openLightbox(index) {
+        if (!lightboxModal) return;
+        renderLightbox(index);
+        lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      galleryTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.lightboxIndex || '0', 10);
+          openLightbox(idx);
+        });
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderLightbox(currentLightboxIndex - 1));
+      if (lightboxNext) lightboxNext.addEventListener('click', () => renderLightbox(currentLightboxIndex + 1));
+
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+
+        lightboxModal.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxModal.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const deltaX = touchEndX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            renderLightbox(deltaX > 0 ? currentLightboxIndex - 1 : currentLightboxIndex + 1);
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderLightbox(currentLightboxIndex - 1);
+        if (e.key === 'ArrowRight') renderLightbox(currentLightboxIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
